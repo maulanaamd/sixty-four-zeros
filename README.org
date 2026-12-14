@@ -4,5 +4,14 @@
 this is the literate programming of me when i learn about basic and fundamentals of "How Blockchain Works" in Ethereum.
 
 * Install and Import
+Declarating Project using node and npm :
+#+begin_src bash
+npm init -y
+npm install ethers
+#+end_src
 
-<h1>bapatir harinyap</h1>
+importing most importance modules and library into our project.
+#+begin_src javascript
+import { keccak256, toUtf8Bytes } from "ethers";
+
+#+end_src

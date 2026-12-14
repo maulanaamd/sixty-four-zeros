@@ -8,8 +8,8 @@ const genesisBlock =
         header: {
             number:0,
             timestamp: "waktu timestamp ",
-            // parent hash i not include in genesisBlock
-            parentHash: ,
+            // parent hanot include in genesisBlock
+            parentHash: [],
             transactionsRoot: "ini tasarah haja co iisnya"
         },
         body: {},
