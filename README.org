@@ -1,17 +1,99 @@
+#+TITLE: Learn How Blockchain Works with Literate Programming
 #+AUTHOR: leonidass
+#+OPTIONS: toc:t
+#+PROPERTY: header-args:javascript :tangle block.mjs
 
+* Table Of Content :TOC:
+- [[#disclaimer][Disclaimer]]
+- [[#project-initialization][Project Initialization]]
+- [[#importing-basic-module][Importing Basic Module]]
+- [[#creating-genesis-block-][Creating Genesis Block :]]
+  - [[#plain-transactions][Plain Transactions]]
+  - [[#function-to-hash-data-using-keccak256][Function to Hash Data using keccak256.]]
+  - [[#declaring-genesis-block][Declaring Genesis Block]]
+  - [[#checking-the-result][Checking the result]]
 
-this is the literate programming of me when i learn about basic and fundamentals of "How Blockchain Works" in Ethereum.
+* Disclaimer
+This Mini Project is created when i was learn about the blockchain especially Ethereum Blockchain. Btw this file was not created using AI, yes i do use ai in order to learn something new but i want to provide evidence of my own understanding using my own brain :D.
 
-* Install and Import
-Declarating Project using node and npm :
+And this is the literate programming of me when i learn about basic and fundamentals of "How Blockchain Works" in Ethereum. So i learn lot of thing here at once, first i learn about How Blockchain work and second i learn about how to write in Literate Programming Style when i was learning something :)
+
+At the end this just how i prove that i was Understand small amount of something called "Blockchain".
+
+* Project Initialization
+Declarating Project using node and installing the module we use :
 #+begin_src bash
 npm init -y
 npm install ethers
 #+end_src
 
+* Importing Basic Module
 importing most importance modules and library into our project.
 #+begin_src javascript
 import { keccak256, toUtf8Bytes } from "ethers";
 
+#+end_src
+* Creating Genesis Block :
+** Plain Transactions
+because genesis Block doesnt have parentHash which means it doesnt not have previous Block, so we need to create a dummy =transactions= variable in order to make like transactions happen but in reality it doesnt. This is was common in GenesisBlock.
+
+#+begin_src javascript
+// tx var, dummy variable in order to hashed by txRoot.
+const txList = [];
+
+#+end_src
+
+** Function to Hash Data using keccak256.
+we hashed data because we want to provide the fingerprint
+#+begin_src javascript
+// function to hashing the data using keccak256 Algorithm
+function hashData(data) {
+    let convertToJson = JSON.stringify(data);
+    let byteCode = toUtf8Bytes(convertToJson);
+    let hash = keccak256(byteCode);
+
+    return hash;
+}
+
+#+end_src
+
+** Declaring Genesis Block
+We need to explicitly declare genesisBlock (first block in network) because we cannot get Block from the air and we dont have any of block yet. So in order to generate that, we separated the declaration of =Header= and =Body= of =genesisBlock=
+*** Creating Header of Genesis
+we first create genesisHeader to make life easier
+
+#+begin_src javascript
+// genesis header
+const genesisHeader =
+    {
+        number:0, // this is block number
+        timestamp: Math.floor(Date.now() / 1000),  // this is usign second not milisecond, why? cus ethereum does that
+        // genesisBlock doesnt had parentHash or Previous Block, cause it genesis though :)
+        parentHash: "0x" + "0".repeat(64), // we creating an dummy parentHash
+        transactionsRoot: hashData(txList), // this field is filled with a hashed transaction data. Using function we created hashData(txList)
+    };
+#+end_src
+
+*** Actual genesisBlock form
+after creating a header template, now we create real genesisBlock Structure
+
+#+begin_src javascript
+// genesis block
+const genesisBlock =
+    {
+        header: genesisHeader, // get the object from genesisHeader Variable.
+        body: {transactions: txList}, // containing an raw transaction
+        hash: hashData(genesisHeader)
+    };
+
+#+end_src
+
+** Checking the result
+we completly create a genesisBlock then we need to provide whether we has been correctly create a =genesisBlock=
+
+#+begin_src javascript
+
+console.log("this is was the header: ", genesisBlock.header)
+console.log("this is the body: ", genesisBlock.body);
+console.log("\n\n full of genesis block view: ", genesisBlock);
 #+end_src
