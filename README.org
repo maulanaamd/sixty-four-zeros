@@ -1,4 +1,5 @@
-#+TITLE: Learn How Blockchain Works with Literate Programming #+AUTHOR: leonidass
+#+TITLE: Learn How Blockchain Works with Literate Programming
+#+AUTHOR: leonidass
 #+OPTIONS: toc:t
 #+PROPERTY: header-args:javascript :tangle block.mjs
 
@@ -13,6 +14,8 @@
   - [[#checking-the-result][Checking the result]]
 - [[#creating-block-1][Creating Block 1]]
   - [[#transaction-list-on-block1][Transaction List on Block1]]
+  - [[#creating-block1][Creating Block1]]
+  - [[#function-createblock][function createBlock()]]
 
 * Disclaimer
 This Mini Project is created when i was learn about the blockchain especially Ethereum Blockchain. Btw this file was not created using AI, yes i do use ai in order to learn something new but i want to provide evidence of my own understanding using my own brain :D.
@@ -76,7 +79,7 @@ const genesisHeader =
 #+end_src
 
 *** Actual genesisBlock form
-after creating a header template, now we create real genesisBlock Structure
+after creating a header template, now we create real genesisBlock Structure, Field in genesisBlock is filled with data we create or we get from header
 
 #+begin_src javascript
 // genesis block
@@ -107,11 +110,73 @@ Defining an transaction list that happen in Block1, Block usualy store a bunch o
 const block1TxList =
 [
     {from: "alice", to: "bob", value: 1, nonce: 0},
-    {
-        from: "carol",
-        to: "dave",
-        value: 0.5,
-        nonce: 0
-    }
+    {from: "carol", to: "dave",value: 0.5, nonce: 0}
 ];
+#+end_src
+
+** Creating Block1
+After creating =genesis Block= we can create next block which is counted as Block1.
+*** Block1 Header
+like we do in genesis Block we need to make Header first before the body of =Blockchain=. But theres different with what we do last time, Now we use previous Block which is =genesisBlock= to create value for Field in Block1
+
+#+begin_src javascript
+// block1 header to referenced field hash in body later
+const block1Header =
+    {
+        number: genesisBlock.header.number + 1,
+        timestamp: genesisBlock.header.timestamp + 12,
+        parentHash: genesisBlock.hash,
+        transactionsRoot: hashData(block1TxList)
+    }
+// checking the result
+console.log(`block one is header: ${block1Header.parentHash}`);
+#+end_src
+*** Block1 full Body
+after we create a header for Block1, then we merging it into new object which is =block1=. We use this variable in order to merging the data for Block1
+
+#+begin_src javascript
+const block1 =
+    {
+        header: block1Header,
+        body: {transactions: block1TxList},
+        hash: hashData(block1Header)
+    }
+#+end_src
+** function createBlock()
+I tired to manually create a code for new block again and again. So i think we need some Function and also a class. But i think i need to do function first later on i will work on class.
+
+So i create this function. which is meaning to be, automatically create new block in the network so i dont need to hardcoded block anymore. Its need an input which is previousBlock and transactionList that happen in that time. previousBlock is data from the previous Block which is Block1 (cus we in Block2 btw).
+
+#+begin_src javascript
+function createBlock(prevBlock, txList) {
+    const header = {
+        number: prevBlock.header.number + 1,
+        timestamp: prevBlock.header.timestamp + 12,
+        parentHash: prevBlock.hash,
+        transactionsRoot: hashData(txList)
+    };
+
+    const fullBlock = {
+        header: header,
+        body: {transactions: txList},
+        hash: hashData(header)
+    };
+    return fullBlock;
+};
+
+#+end_src
+
+After create a function we need to create the input for second parameter which is dummy Transaction List.
+#+begin_src javascript
+// making transactions list for block2
+let block2TxList = [
+    {from: "bob", to: "lana", value: 1, nonce: 0},
+    {from: "engkoh", to: "dave", value: 0.5, nonce: 0}
+];
+#+end_src
+
+Then we create new Block use the Function created before :
+#+begin_src javascript
+let block2 = createBlock(block1, block2TxList);
+console.log(block2);
 #+end_src
