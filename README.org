@@ -1,5 +1,4 @@
-#+TITLE: Learn How Blockchain Works with Literate Programming
-#+AUTHOR: leonidass
+#+TITLE: Learn How Blockchain Works with Literate Programming #+AUTHOR: leonidass
 #+OPTIONS: toc:t
 #+PROPERTY: header-args:javascript :tangle block.mjs
 
@@ -12,6 +11,8 @@
   - [[#function-to-hash-data-using-keccak256][Function to Hash Data using keccak256.]]
   - [[#declaring-genesis-block][Declaring Genesis Block]]
   - [[#checking-the-result][Checking the result]]
+- [[#creating-block-1][Creating Block 1]]
+  - [[#transaction-list-on-block1][Transaction List on Block1]]
 
 * Disclaimer
 This Mini Project is created when i was learn about the blockchain especially Ethereum Blockchain. Btw this file was not created using AI, yes i do use ai in order to learn something new but i want to provide evidence of my own understanding using my own brain :D.
@@ -96,4 +97,21 @@ we completly create a genesisBlock then we need to provide whether we has been c
 console.log("this is was the header: ", genesisBlock.header)
 console.log("this is the body: ", genesisBlock.body);
 console.log("\n\n full of genesis block view: ", genesisBlock);
+#+end_src
+* Creating Block 1
+** Transaction List on Block1
+Defining an transaction list that happen in Block1, Block usualy store a bunch of transaction. So we need to provide an list of transaction. To stored in Block itself.
+
+#+begin_src javascript
+// creating Transaction list for Block1
+const block1TxList =
+[
+    {from: "alice", to: "bob", value: 1, nonce: 0},
+    {
+        from: "carol",
+        to: "dave",
+        value: 0.5,
+        nonce: 0
+    }
+];
 #+end_src
