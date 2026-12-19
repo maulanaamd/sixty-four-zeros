@@ -1,5 +1,4 @@
-// importing keccak 256 and textToByte module
-import {keccak256, toUtf8Bytes} from "ethers";
+import { keccak256, toUtf8Bytes } from "ethers";
 
 // tx var, dummy variable in order to hashed by txRoot.
 const txList = [];
@@ -9,7 +8,6 @@ function hashData(data) {
     let convertToJson = JSON.stringify(data);
     let byteCode = toUtf8Bytes(convertToJson);
     let hash = keccak256(byteCode);
-
     return hash;
 }
 
@@ -35,6 +33,31 @@ console.log("this is was the header: ", genesisBlock.header)
 console.log("this is the body: ", genesisBlock.body);
 console.log("\n\n full of genesis block view: ", genesisBlock);
 
-//console.log("this shit is called genesis Block: ", genesisBlock);
+// creating Transaction list for Block1
+const block1TxList =
+[
+    {from: "alice", to: "bob", value: 1, nonce: 0},
+    {from: "carol", to: "dave",value: 0.5, nonce: 0}
+];
 
-//console.log(`this is the hashed transactions data: ${pler}`);
+// block1 header to referenced field hash in body later
+const block1Header =
+    {
+        number: genesisBlock.header.number + 1,
+        timestamp: genesisBlock.header.timestamp + 12,
+        parentHash: genesisBlock.hash,
+        transactionsRoot: hashData(block1TxList)
+    }
+
+// checking the result
+console.log(`block one is header: ${block1Header.parentHash}`);
+
+
+// full block1 hash in
+const block1 =
+    {
+        header: block1Header,
+        body: {transactions: block1TxList},
+        hash: hashData(block1Header)
+    }
+console.log("same with parentHash? : ", block1.header.parentHash === genesisBlock.hash);

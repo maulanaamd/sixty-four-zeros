@@ -11,4 +11,9 @@ yarn-error.log*
 *.tsbuildinfo
 .npm
 .eslintcache
+
+# excluded .dir.locals.el file used by Emacs
 .dir-locals.el
+
+# excluded projectile file used by Emacs
+.projectile
