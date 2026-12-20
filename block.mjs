@@ -8,6 +8,7 @@ function hashData(data) {
     let convertToJson = JSON.stringify(data);
     let byteCode = toUtf8Bytes(convertToJson);
     let hash = keccak256(byteCode);
+
     return hash;
 }
 
@@ -48,16 +49,64 @@ const block1Header =
         parentHash: genesisBlock.hash,
         transactionsRoot: hashData(block1TxList)
     }
-
 // checking the result
 console.log(`block one is header: ${block1Header.parentHash}`);
 
-
-// full block1 hash in
 const block1 =
     {
         header: block1Header,
         body: {transactions: block1TxList},
         hash: hashData(block1Header)
     }
-console.log("same with parentHash? : ", block1.header.parentHash === genesisBlock.hash);
+
+function createBlock(prevBlock, txList) {
+    const header = {
+        number: prevBlock.header.number + 1,
+        timestamp: prevBlock.header.timestamp + 12,
+        parentHash: prevBlock.hash,
+        transactionsRoot: hashData(txList)
+    };
+
+    const fullBlock = {
+        header: header,
+        body: {transactions: txList},
+        hash: hashData(header)
+    };
+    return fullBlock;
+};
+
+// making transactions list for block2
+let block2TxList = [
+    {from: "bob", to: "lana", value: 1, nonce: 0},
+    {from: "engkoh", to: "dave", value: 0.5, nonce: 0}
+];
+
+let block2 = createBlock(block1, block2TxList);
+console.log(block2);
+
+console.log("\n+---- CREATING THE LIST OF BLOCK ----+");
+const chain = [genesisBlock];
+chain.push(block1);
+chain.push(block2);
+
+function addBlock(txList) {
+    // taking latest block in network with predefined function;
+    const prevBlock = chain.at(-1);
+    //    console.log("i am the block 2: ", prevBlock);
+    const newBlock = createBlock(prevBlock, txList);
+
+    // i think it must he a checker here
+    //
+    chain.push(newBlock);
+    return chain;
+}
+
+// 1. explanation bellow
+const txListBlock3 = [
+    {from: "amit", to: "lana", value: 1, nonce: 0}
+]
+// 2. explanation bellow
+addBlock(txListBlock3);
+
+// explanation bellow in README.org
+console.log(chain);
